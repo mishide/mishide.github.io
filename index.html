@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MICHELLE IDE | Power BI & Data Analytics Portfolio</title>
+<meta name="description" content="Power BI dashboards and data analytics projects built with fictional demo data.">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1c2128;--mute:#5b6572;--line:#dfe3e8;--accent:#1f6feb;--chip:#eef1f5}
+[data-theme="dark"]{--bg:#0f1318;--card:#171c23;--ink:#e8ecf1;--mute:#98a3b1;--line:#262d37;--accent:#58a6ff;--chip:#202732}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav b{letter-spacing:.02em}
+button.theme{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+header.hero{padding:56px 0 40px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.15;margin:8px 0 16px}
+.lead{color:var(--mute);max-width:640px;font-size:18px;margin:0 0 24px}
+.cta a{display:inline-block;margin-right:12px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.cta a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h2{font-size:22px;margin:48px 0 16px}
+.grid{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.card ul{margin:0 0 14px;padding-left:18px;color:var(--mute);font-size:15px}.card li{margin-bottom:6px}
+.card p+p{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tags span{background:var(--chip);color:var(--mute);font-size:12px;padding:3px 9px;border-radius:999px}
+.links{margin-top:4px;display:flex;gap:16px;font-size:15px;font-weight:600}
+.about{display:grid;grid-template-columns:2fr 1fr;gap:32px}
+@media(max-width:700px){.about{grid-template-columns:1fr}}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:8px;font-size:14px}
+footer{margin:64px 0 32px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>MICHELLE IDE</b><button class="theme" id="theme" aria-label="Toggle theme">Theme</button></nav>
+
+  <header class="hero">
+    <div class="eyebrow">Data Analytics &middot; Power BI</div>
+    <h1>Business Intelligence</h1>
+    <p class="lead">I develop business-facing analytical products for strategic decision support, customer dashboards that drive business, and solve complex problems to drive success. Projects below use fictional data for non-fictional business projects completed.</p>
+    <div class="cta"><a class="primary" href="#projects">View projects</a><a href="https://github.com/mishide">GitHub profile</a></div>
+  </header>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Teams Usage Dashboard</h3>
+        <p><b>Business problem:</b> Leadership sought greater visibility into sales team activities to better understand how employee engagement and communication patterns relate to sales performance. With a distributed workforce, leadership needed an objective, data-driven approach to evaluating activity levels, identifying productive behaviors, and encouraging more effective time management.</p>
+        <p>The objective was to develop an analytical dashboard that monitors Microsoft Teams usage trends, evaluates the distribution of communication activities, and applies statistical outlier detection to identify unusual activity patterns that may warrant further investigation.</p>
+        <p>The solution provides leadership with actionable insights to support employee engagement, promote effective work habits, and identify opportunities to improve sales productivity across remote and in-office teams.</p>
+        <p><b>Requirements:</b></p>
+        <ul>
+          <li>Use the Teams export stored in SharePoint as the source, with automated refresh</li>
+          <li>Report not only raw values but also grouping by role and division</li>
+          <li>Bell-curve (normal distribution) visual comparing an employee or group of employees with the selected division and other filters</li>
+        </ul>
+        <p><b>Challenges &amp; solutions:</b></p>
+        <ul>
+          <li>Used incremental refresh in Power BI to collect and track changes to the SharePoint data, enabling reporting on changes over time</li>
+          <li>Used advanced DAX formulas to build the requested bell curve</li>
+          <li>Used advanced Power BI visual techniques to create two vertical bars comparing the average with the user's actual usage</li>
+        </ul>
+        <div class="tags"><span>Power BI</span><span>DAX</span><span>Z-scores</span><span>Interactive HTML</span></div>
+        <div class="links"><a href="https://mishide.github.io/teams-usage-dashboard/">Live demo</a><a href="https://github.com/mishide/teams-usage-dashboard">Code</a></div>
+      </article>
+      <article class="card">
+        <h3>Sales Performance &amp; Churn</h3>
+        <p><b>Business problem:</b> Leadership recognized that evaluating sales executive performance based solely on total sales did not accurately reflect individual contributions, particularly during a period of elevated customer churn and evolving membership requirements. These changes resulted in the loss of customers that executives had worked diligently to acquire, often for reasons beyond their control.</p>
+        <p>To provide a more comprehensive and equitable assessment of performance, leadership requested an analysis that tracks the long-term revenue contributions of customers acquired by each executive while distinguishing the financial impact of membership-driven churn from individual sales performance.</p>
+        <p>This solution replaces a legacy Excel report with a more insightful view of executive performance, customer retention, and sustained revenue contribution.</p>
+        <p><b>Requirements:</b></p>
+        <ul>
+          <li>Cumulative sales by month, starting 4 weeks from the prior year</li>
+          <li>Expansion billings covering new customers and also new vendors a customer has spend with in a specified period</li>
+          <li>Churn impact projection: the sales a terminated member would have been expected to add to the year, alongside the current member count</li>
+          <li>Drill-through to the individual members contributing to each expansion or churn figure</li>
+        </ul>
+        <p><b>Challenges &amp; solutions:</b></p>
+        <ul>
+          <li>Used advanced DAX to accurately calculate cumulative sales starting in the previous year</li>
+          <li>Used M code (Power Query) to calculate the projected churn impact</li>
+          <li>Labeled rows as new logo, churn or expansion sales</li>
+          <li>Created a drill-through report in Power BI</li>
+        </ul>
+        <div class="tags"><span>Power BI</span><span>Power Query</span><span>Cohort analysis</span><span>Star schema</span></div>
+        <div class="links"><a href="https://github.com/mishide/sales-performance-dashboard">Code &amp; docs</a></div>
+      </article>
+      <article class="card">
+        <h3>Production Build Analytics</h3>
+        <p><b>Business problem:</b> Leadership at both the purchasing organization and truck manufacturer needed greater visibility into the production and delivery of hundreds of new semi-trucks. Limited insight into individual production stages made it difficult to identify delays, proactively address bottlenecks, establish accountability, and accurately forecast delivery timelines.</p>
+        <p>The objective was to develop a comprehensive tracking and analytical solution that monitors each truck throughout the production lifecycle, highlights stages experiencing unusually long processing times, and enables timely intervention to minimize delays.</p>
+        <p>Beyond operational monitoring, the solution provides visibility into production trends, establishes realistic expectations for each stage, and identifies opportunities for process improvement across the entire lifecycle, from pre-production through final delivery.</p>
+        <p><b>Requirements:</b></p>
+        <ul>
+          <li>Quick visual display, using arrows, of the current status of time spent in each step: above average, normal or below average</li>
+          <li>Metrics for the current build compared with the overall build process</li>
+          <li>Source data from the project managers' tracking sheet in Excel, refreshed hourly, with changes made by users tracked</li>
+        </ul>
+        <p><b>Challenges &amp; solutions:</b></p>
+        <ul>
+          <li>Used VBA in Excel to track changes to the data and store them in a sheet for upload</li>
+          <li>Applied statistical analysis to identify outliers</li>
+          <li>Used DAX coding techniques to build the requested status arrows</li>
+          <li>Resolved rounding issues so metrics stay consistent between individual and grouped values</li>
+        </ul>
+        <div class="tags"><span>Power BI</span><span>DAX</span><span>Normal distribution</span><span>Bookmarks</span></div>
+        <div class="links"><a href="https://github.com/mishide/production-build-analytics">Code &amp; docs</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="about">
+    <div>
+      <h2>About</h2>
+      <p><b>Senior Analytics &amp; Business Intelligence Leader | B2B Analytics Product Management</b></p>
+      <p>Business-focused analytics leader with 8+ years of experience designing, delivering and managing complex business intelligence and data products that drive measurable business outcomes. Experienced in leveraging generative AI to accelerate dashboard prototyping and improve requirements validation, with additional expertise in machine learning, data governance and data quality. Combines technical depth, strategic business understanding and executive-level communication to advance data-driven decision-making.</p>
+    </div>
+    <div>
+      <h2>Skills</h2>
+      <div class="skills"><span>Power BI</span><span>DAX</span><span>Power Query (M)</span><span>Data modeling</span><span>Excel</span><span>SQL</span><span>Paginated Reports</span><span>Power Automate</span><span>DAX Studio</span><span>Tabular Editor</span><span>Data Governance</span><span>Presentation</span><span>Mentoring</span></div>
+    </div>
+  </section>
+
+  <footer>&copy; <span id="yr"></span> MICHELLE IDE &middot; <a href="https://github.com/mishide">github.com/mishide</a> &middot; <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a></footer>
+</div>
+<script>
+(function(){
+  var r=document.documentElement,k="portfolio-theme",s=null;
+  try{s=localStorage.getItem(k)}catch(e){}
+  if(!s)s=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  r.setAttribute("data-theme",s);
+  document.getElementById("theme").onclick=function(){
+    s=r.getAttribute("data-theme")==="dark"?"light":"dark";
+    r.setAttribute("data-theme",s);try{localStorage.setItem(k,s)}catch(e){}
+  };
+  document.getElementById("yr").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
